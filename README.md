@@ -4,6 +4,8 @@
 
 The first release is a working, single-user MVP. It uses a real arXiv Atom API feed and a local SQLite database. The dashboard starts with an empty paper library; it never fills the interface with invented papers or statistics.
 
+The public GitHub Pages site is a static preview of the interface. It can edit the research plan and hypotheses in browser-local storage. Live paper synchronization and the shared SQLite library require the self-hosted backend described below.
+
 ## What works
 
 - A responsive Chinese-first dashboard with a research vision, three research pillars, a five-phase roadmap, and eight editable scientific hypotheses.

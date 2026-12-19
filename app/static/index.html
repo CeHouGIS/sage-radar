@@ -6,7 +6,8 @@
   <title>SAGE RADAR — Spatial Intelligence Research Observatory</title>
   <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/static/styles.css">
+  <link rel="stylesheet" href="./static/styles.css">
+  <link rel="stylesheet" href="./static/preview.css">
 </head>
 <body>
 <div class="shell">
@@ -39,6 +40,7 @@
 
   <main class="main-area">
     <header class="topbar"><button class="icon-button mobile-menu" id="mobile-menu">☰</button><div class="breadcrumbs"><span>Spatial Intelligence</span><b>/</b><strong id="crumb-title">科研总览</strong></div><div class="top-actions"><button class="search-trigger" id="search-trigger"><span>⌕</span><span>搜索论文、主题...</span><kbd>⌘ K</kbd></button><span class="top-separator"></span><button class="icon-button" id="theme-toggle" title="切换主题">◐</button><button class="icon-button notification" title="通知">♧<i></i></button><div class="top-avatar">CH</div></div></header>
+    <div class="deployment-note hidden" id="static-note"><span>◌</span><div><b>公开预览 · GitHub Pages</b><small>此页面以静态方式托管。实时论文同步与数据库功能请使用仓库中的 Docker 部署。</small></div><a href="https://github.com/CeHouGIS/sage-radar#run-with-docker-compose" target="_blank" rel="noreferrer">部署完整版本 ↗</a></div>
     <div class="page-wrap">
       <section class="page active" id="page-overview">
         <div class="page-heading"><div><div class="eyebrow"><span class="eyebrow-dot"></span><span id="current-date">PERSONAL RESEARCH SPACE</span><span class="eyebrow-line"></span> PERSONAL RESEARCH SPACE</div><h1>早上好，研究者<span class="wave">✳</span></h1><p class="subtitle">让每一篇论文，都成为理解空间智能的一块拼图。</p></div><div class="heading-actions"><button class="btn btn-secondary" id="export-btn"><span>↓</span> 导出数据</button><button class="btn btn-primary" id="sync-btn"><span class="sync-glyph">↻</span><span id="sync-label">同步最新论文</span></button></div></div>
@@ -88,5 +90,5 @@
 </div>
 <div class="toast" id="toast"></div>
 <div class="modal-backdrop hidden" id="modal"><div class="modal"><button class="icon-button modal-close" id="modal-close">×</button><div class="section-kicker" id="modal-kicker">RESEARCH NOTE</div><h2 id="modal-title">添加一条研究记录</h2><form id="modal-form"><div id="modal-fields"></div><div class="modal-actions"><button type="button" class="btn btn-secondary" id="modal-cancel">取消</button><button type="submit" class="btn btn-primary">保存记录</button></div></form></div></div>
-<script src="/static/app.js"></script>
+<script src="./static/app.js"></script>
 </body></html>
