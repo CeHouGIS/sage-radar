@@ -71,6 +71,20 @@ class ObservatoryApiTests(unittest.TestCase):
             self.assertIn("attachment", response.headers["Content-Disposition"])
             self.assertEqual(json.loads(response.read()), [])
 
+    def test_venue_registry_covers_requested_groups(self):
+        result = self.request("/api/venues")
+        self.assertEqual(result["groups"], ["IEEE", "计算机 A 类会议", "Nature 及子刊", "Science", "PNAS"])
+        names = {venue["name"] for venue in result["venues"]}
+        self.assertTrue({"IEEE TPAMI", "CVPR", "Nature Machine Intelligence", "Science", "PNAS"}.issubset(names))
+
+    def test_crossref_item_is_normalized_without_inventing_abstract(self):
+        venue = server.venue_by_id("nature-mi")
+        paper = server.crossref_paper({"DOI": "10.1000/example", "title": ["Spatial representation"], "author": [{"given": "Ada", "family": "Lovelace"}], "published": {"date-parts": [[2026, 3, 4]]}, "URL": "https://doi.org/10.1000/example"}, venue)
+        self.assertEqual(paper["authors"], ["Ada Lovelace"])
+        self.assertEqual(paper["abstract"], "")
+        self.assertEqual(paper["venue"], "Nature Machine Intelligence")
+        self.assertEqual(paper["published"], "2026-03-04")
+
 
 if __name__ == "__main__":
     unittest.main()

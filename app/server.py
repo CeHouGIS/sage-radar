@@ -18,6 +18,7 @@ from zoneinfo import ZoneInfo
 ROOT = Path(__file__).resolve().parent
 DB_PATH = Path(os.getenv("SAGE_RADAR_DB", ROOT.parent / "data" / "observatory.sqlite3"))
 ARXIV = "http://export.arxiv.org/api/query"
+CROSSREF = "https://api.crossref.org/works"
 ATOM = {"a": "http://www.w3.org/2005/Atom", "arxiv": "http://arxiv.org/schemas/atom"}
 DEFAULT_SETTINGS = {"daily_time": "08:30", "daily_enabled": True, "timezone": "Asia/Shanghai", "language": "zh", "weights": {"vision": 25, "project": 25, "method": 20, "novelty": 15, "reproducibility": 10, "venue": 5}}
 DIRECTIONS = [
@@ -42,6 +43,35 @@ HYPOTHESES = [
     ("H7", "具身涌现假设", "Embodied Emergence Hypothesis", "环境交互可能促进空间认知能力的形成与泛化。"),
     ("H8", "地理先验假设", "Geospatial Prior Hypothesis", "地理知识可能提升智能体在复杂地理环境中的行动效率与适应性。"),
 ]
+VENUES = [
+    {"id":"ieee-tpami","name":"IEEE TPAMI","full_name":"IEEE Transactions on Pattern Analysis and Machine Intelligence","group":"IEEE","kind":"journal","issn":"0162-8828","coverage":"正式期刊论文 · Crossref DOI 元数据"},
+    {"id":"ieee-tgrs","name":"IEEE TGRS","full_name":"IEEE Transactions on Geoscience and Remote Sensing","group":"IEEE","kind":"journal","issn":"0196-2892","coverage":"正式期刊论文 · Crossref DOI 元数据"},
+    {"id":"ieee-tits","name":"IEEE T-ITS","full_name":"IEEE Transactions on Intelligent Transportation Systems","group":"IEEE","kind":"journal","issn":"1524-9050","coverage":"正式期刊论文 · Crossref DOI 元数据"},
+    {"id":"neurips","name":"NeurIPS","full_name":"Conference on Neural Information Processing Systems","group":"计算机 A 类会议","kind":"conference","query":"Neural Information Processing Systems","coverage":"会议论文元数据 · Crossref 检索"},
+    {"id":"icml","name":"ICML","full_name":"International Conference on Machine Learning","group":"计算机 A 类会议","kind":"conference","query":"International Conference on Machine Learning","coverage":"会议论文元数据 · Crossref 检索"},
+    {"id":"iclr","name":"ICLR","full_name":"International Conference on Learning Representations","group":"计算机 A 类会议","kind":"conference","query":"International Conference on Learning Representations","coverage":"会议论文元数据 · Crossref 检索"},
+    {"id":"cvpr","name":"CVPR","full_name":"IEEE/CVF Conference on Computer Vision and Pattern Recognition","group":"计算机 A 类会议","kind":"conference","query":"Computer Vision and Pattern Recognition","coverage":"会议论文元数据 · Crossref 检索"},
+    {"id":"iccv","name":"ICCV","full_name":"IEEE/CVF International Conference on Computer Vision","group":"计算机 A 类会议","kind":"conference","query":"International Conference on Computer Vision","coverage":"会议论文元数据 · Crossref 检索"},
+    {"id":"eccv","name":"ECCV","full_name":"European Conference on Computer Vision","group":"计算机 A 类会议","kind":"conference","query":"European Conference on Computer Vision","coverage":"会议论文元数据 · Crossref 检索"},
+    {"id":"acl","name":"ACL","full_name":"Annual Meeting of the Association for Computational Linguistics","group":"计算机 A 类会议","kind":"conference","query":"Annual Meeting of the Association for Computational Linguistics","coverage":"会议论文元数据 · Crossref 检索"},
+    {"id":"aaai","name":"AAAI","full_name":"AAAI Conference on Artificial Intelligence","group":"计算机 A 类会议","kind":"conference","query":"AAAI Conference on Artificial Intelligence","coverage":"会议论文元数据 · Crossref 检索"},
+    {"id":"ijcai","name":"IJCAI","full_name":"International Joint Conference on Artificial Intelligence","group":"计算机 A 类会议","kind":"conference","query":"International Joint Conference on Artificial Intelligence","coverage":"会议论文元数据 · Crossref 检索"},
+    {"id":"corl","name":"CoRL","full_name":"Conference on Robot Learning","group":"计算机 A 类会议","kind":"conference","query":"Conference on Robot Learning","coverage":"会议论文元数据 · Crossref 检索"},
+    {"id":"rss","name":"RSS","full_name":"Robotics: Science and Systems","group":"计算机 A 类会议","kind":"conference","query":"Robotics Science and Systems","coverage":"会议论文元数据 · Crossref 检索"},
+    {"id":"icra","name":"ICRA","full_name":"IEEE International Conference on Robotics and Automation","group":"计算机 A 类会议","kind":"conference","query":"International Conference on Robotics and Automation","coverage":"会议论文元数据 · Crossref 检索"},
+    {"id":"iros","name":"IROS","full_name":"IEEE/RSJ International Conference on Intelligent Robots and Systems","group":"计算机 A 类会议","kind":"conference","query":"International Conference on Intelligent Robots and Systems","coverage":"会议论文元数据 · Crossref 检索"},
+    {"id":"nature","name":"Nature","full_name":"Nature","group":"Nature 及子刊","kind":"journal","issn":"0028-0836","coverage":"正式期刊论文 · Crossref DOI 元数据"},
+    {"id":"nature-mi","name":"Nature Machine Intelligence","full_name":"Nature Machine Intelligence","group":"Nature 及子刊","kind":"journal","issn":"2522-5839","coverage":"正式期刊论文 · Crossref DOI 元数据"},
+    {"id":"nature-cs","name":"Nature Computational Science","full_name":"Nature Computational Science","group":"Nature 及子刊","kind":"journal","issn":"2662-4443","coverage":"正式期刊论文 · Crossref DOI 元数据"},
+    {"id":"nature-communications","name":"Nature Communications","full_name":"Nature Communications","group":"Nature 及子刊","kind":"journal","issn":"2041-1723","coverage":"正式期刊论文 · Crossref DOI 元数据"},
+    {"id":"nature-human-behaviour","name":"Nature Human Behaviour","full_name":"Nature Human Behaviour","group":"Nature 及子刊","kind":"journal","issn":"2397-334X","coverage":"正式期刊论文 · Crossref DOI 元数据"},
+    {"id":"nature-geoscience","name":"Nature Geoscience","full_name":"Nature Geoscience","group":"Nature 及子刊","kind":"journal","issn":"1752-0894","coverage":"正式期刊论文 · Crossref DOI 元数据"},
+    {"id":"science","name":"Science","full_name":"Science","group":"Science","kind":"journal","issn":"0036-8075","coverage":"正式期刊论文 · Crossref DOI 元数据"},
+    {"id":"science-robotics","name":"Science Robotics","full_name":"Science Robotics","group":"Science","kind":"journal","issn":"2470-9476","coverage":"正式期刊论文 · Crossref DOI 元数据"},
+    {"id":"science-advances","name":"Science Advances","full_name":"Science Advances","group":"Science","kind":"journal","issn":"2375-2548","coverage":"正式期刊论文 · Crossref DOI 元数据"},
+    {"id":"pnas","name":"PNAS","full_name":"Proceedings of the National Academy of Sciences","group":"PNAS","kind":"journal","issn":"0027-8424","coverage":"正式期刊论文 · Crossref DOI 元数据"},
+]
+_VENUE_CACHE = {}
 
 def connect():
     DB_PATH.parent.mkdir(parents=True, exist_ok=True)
@@ -105,6 +135,62 @@ def sync_arxiv(max_results=60):
         db.execute("INSERT INTO job_logs(kind,status,message) VALUES('arxiv_sync','success',?)", (f"Fetched {len(rows)} records from arXiv Atom API",))
     return len(rows)
 
+def venue_by_id(venue_id):
+    return next((venue for venue in VENUES if venue["id"] == venue_id), None)
+
+def strip_markup(value):
+    return re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", value or "")).strip()
+
+def crossref_date(item):
+    for key in ("published-print", "published-online", "published", "issued", "created"):
+        parts=(item.get(key) or {}).get("date-parts") or []
+        if parts and parts[0]:
+            vals=parts[0]
+            return "-".join(str(v).zfill(2) if i else str(v) for i,v in enumerate(vals))
+    return ""
+
+def crossref_paper(item, venue):
+    title=(item.get("title") or ["Untitled"])[0].strip()
+    abstract=strip_markup(item.get("abstract", ""))
+    authors=[]
+    for author in item.get("author") or []:
+        name=" ".join(x for x in (author.get("given", ""), author.get("family", "")) if x).strip()
+        if name: authors.append(name)
+    doi=item.get("DOI", "")
+    url=item.get("URL") or (f"https://doi.org/{doi}" if doi else "")
+    links=item.get("link") or []
+    pdf=next((link.get("URL") for link in links if "pdf" in (link.get("content-type") or "").lower()), "")
+    text=f"{title} {abstract} {venue['name']}"
+    score=relevance(text, "", DEFAULT_SETTINGS["weights"])
+    return {"id":doi or url or title,"title":title,"authors":authors,"abstract":abstract,"published":crossref_date(item),"doi":doi,"url":url,"pdf_url":pdf,"venue":venue["name"],"venue_group":venue["group"],"type":item.get("type", ""),"score":score,"analysis_type":"Crossref metadata"}
+
+def fetch_venue_papers(venue_id, limit=20, year_from=None):
+    venue=venue_by_id(venue_id)
+    if not venue: raise ValueError("Unknown venue")
+    params={"rows":min(max(int(limit),1),50),"sort":"published","order":"desc","select":"DOI,title,author,abstract,published-print,published-online,published,issued,created,URL,link,type,container-title"}
+    endpoint=CROSSREF
+    if venue.get("issn"):
+        endpoint=f"{CROSSREF}/journals/{venue['issn']}/works"
+    else:
+        params["query.container-title"]=venue.get("query",venue["full_name"])
+    if year_from:
+        params["filter"]=(params.get("filter","")+"," if params.get("filter") else "")+f"from-pub-date:{year_from}-01-01"
+    query=urllib.parse.urlencode(params)
+    cache_key=f"{venue_id}:{query}"
+    cached=_VENUE_CACHE.get(cache_key)
+    if cached and time.time()-cached[0] < 600:
+        return cached[1]
+    mailto=os.getenv("SAGE_RADAR_MAILTO", "")
+    agent="SageRadar/1.1 (personal research observatory)" + (f" mailto:{mailto}" if mailto else "")
+    req=urllib.request.Request(f"{CROSSREF}?{query}",headers={"User-Agent":agent,"Accept":"application/json"})
+    with urllib.request.urlopen(req,timeout=35) as response:
+        payload=json.loads(response.read())
+    items=payload.get("message",{}).get("items",[])
+    papers=[crossref_paper(item,venue) for item in items]
+    result={"venue":venue,"papers":papers,"source":"Crossref REST API","query":query,"coverage_note":"Crossref metadata coverage varies by publisher. Abstracts may be absent; DOI and publisher links are retained when supplied.","analysis":{"label":"Metadata and abstract based","method":"Local keyword relevance score against the spatial intelligence research vision","limitations":["score is a personal reading priority, not paper quality or acceptance status","no full-text claim is made when Crossref has no abstract","conference indexing depends on Crossref container metadata"]}}
+    _VENUE_CACHE[cache_key]=(time.time(),result)
+    return result
+
 def decode_paper(row):
     p=dict(row); p["authors"]=json.loads(p["authors"]); p["categories"]=json.loads(p["categories"]); p["favorite"]=bool(p["favorite"]); return p
 
@@ -151,6 +237,17 @@ class Handler(BaseHTTPRequestHandler):
             sql+=" ORDER BY published DESC LIMIT 250"
             with connect() as db: papers=[decode_paper(r) for r in db.execute(sql,args).fetchall()]
             return self.send_json({"papers":papers,"total":len(papers),"source":"arXiv API","score_method":"Local keyword heuristic; reading priority only"})
+        if path=="/api/venues":
+            return self.send_json({"venues":VENUES,"groups":["IEEE","计算机 A 类会议","Nature 及子刊","Science","PNAS"],"source":"Curated venue registry; paper metadata fetched from Crossref when requested"})
+        if path=="/api/venue-papers":
+            query=urllib.parse.parse_qs(urllib.parse.urlsplit(self.path).query)
+            venue_id=query.get("venue",[""])[0]
+            try:
+                return self.send_json(fetch_venue_papers(venue_id, query.get("limit",[20])[0], query.get("year_from",[""])[0] or None))
+            except ValueError as exc:
+                return self.send_json({"error":str(exc)},400)
+            except Exception as exc:
+                return self.send_json({"error":f"Crossref request failed: {exc}"},502)
         if path=="/api/settings":
             with connect() as db: return self.send_json(get_kv(db,"settings"))
         if path=="/api/roadmap":

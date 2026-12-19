@@ -10,6 +10,7 @@ The public GitHub Pages site is a static preview of the interface. It can edit t
 
 - A responsive Chinese-first dashboard with a research vision, three research pillars, a five-phase roadmap, and eight editable scientific hypotheses.
 - Manual arXiv synchronization for recent papers about spatial intelligence, spatial reasoning, interpretability, embodied intelligence, world models, and geospatial AI.
+- Venue Radar for IEEE journals, selected computer science A class conferences, Nature and its relevant subjournals, Science family journals, and PNAS. A selected venue can be queried through Crossref's public REST API, with DOI links, author/date metadata, abstract availability, and a local reading-priority score.
 - Deduplication by arXiv identifier, source links, PDF links, abstracts, authors, dates, categories, and DOI when supplied by arXiv.
 - Search, favorite and read-state controls backed by SQLite. Export the paper catalogue as JSON.
 - A local keyword-based reading-priority score. Its configurable dimension weights affect newly synchronized papers. This is a reading aid, not an assessment of paper quality.
@@ -53,6 +54,8 @@ The tests use temporary SQLite databases and local HTTP requests; they do not ca
 | GET | `/api/dashboard` | Database-backed summary and research plan |
 | GET | `/api/papers?q=&status=&favorite=` | Search and filter collected papers |
 | POST | `/api/sync` | Fetch recent arXiv records |
+| GET | `/api/venues` | Read the curated venue registry and coverage groups |
+| GET | `/api/venue-papers?venue=nature-mi&year_from=2024` | Fetch recent metadata for one venue from Crossref |
 | PATCH | `/api/papers/{arxiv-id}` | Update favorite/read state or note |
 | GET / PUT | `/api/roadmap` | Read or replace roadmap phases |
 | GET / PUT | `/api/hypotheses` | Read or replace hypotheses |
@@ -63,7 +66,8 @@ The tests use temporary SQLite databases and local HTTP requests; they do not ca
 
 ## Data and research integrity
 
-- arXiv's API is the only live publication data source in this release. It provides preprint records and does not establish peer-review or acceptance status.
+- arXiv provides the preprint feed and does not establish peer-review or acceptance status. Crossref provides DOI and venue metadata for Venue Radar.
+- Venue Radar uses Crossref for DOI metadata. Crossref indexing is publisher dependent; missing abstracts are shown as missing, and conference container matching can require manual review.
 - The server retains the original arXiv abstract and links. The brief is derived from stored metadata and abstracts; full-text analysis and AI analysis are not implemented.
 - The heuristic score helps sort personal reading. Its configured weights apply to future fetches and do not describe academic impact.
 - Trend counts describe the locally collected sample only, never overall field growth.
